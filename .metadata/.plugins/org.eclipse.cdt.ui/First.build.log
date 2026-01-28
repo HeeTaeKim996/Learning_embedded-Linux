@@ -1,0 +1,34 @@
+23:32:00 **** Incremental Build of configuration Debug for project First ****
+make -j32 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:96:40: warning: initialization of 'volatile unsigned int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+   96 |           volatile unsigned int* reg = 0x40021018;
+      |                                        ^~~~~~~~~~
+../Core/Src/main.c:107:45: warning: initialization of 'volatile unsigned int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  107 |           volatile unsigned int* upperReg = 0x40011004;
+      |                                             ^~~~~~~~~~
+../Core/Src/main.c:121:33: warning: initialization of 'volatile unsigned int *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
+  121 |   volatile unsigned int* reg2 = 0x40011010;
+      |                                 ^~~~~~~~~~
+../Core/Src/main.c:121:26: warning: unused variable 'reg2' [-Wunused-variable]
+  121 |   volatile unsigned int* reg2 = 0x40011010;
+      |                          ^~~~
+../Core/Src/main.c: At top level:
+../Core/Src/main.c:200:13: warning: 'MX_GPIO_Init' defined but not used [-Wunused-function]
+  200 | static void MX_GPIO_Init(void)
+      |             ^~~~~~~~~~~~
+arm-none-eabi-gcc -o "First.elf" @"objects.list"   -mcpu=cortex-m3 -T"C:\Users\ttiig\STM32CubeIDE\workspace_1.15.1\ProjectWorks\First\First\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="First.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: First.elf
+ 
+arm-none-eabi-size  First.elf 
+arm-none-eabi-objdump -h -S First.elf  > "First.list"
+   text	   data	    bss	    dec	    hex	filename
+   3816	     12	   1572	   5400	   1518	First.elf
+Finished building: default.size.stdout
+ 
+Finished building: First.list
+ 
+
+23:32:00 Build Finished. 0 errors, 5 warnings. (took 722ms)
+
